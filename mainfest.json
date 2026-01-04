@@ -1,0 +1,42 @@
+{
+    "manifest_version":3,
+    "name":"Email Buttons",
+    "version":"1.0",
+    "description":"Insert customizable buttins into Gmail.",
+    "permissions":[
+        "storage"
+    ],
+    "host_permission":[
+        "https://mail.google.com/*"
+    ],
+    "content_scripts":[
+        {
+            "matches":[
+                "https://mail.google.com/*"
+            ],
+            "js":[
+                "content.js"
+            ],
+            "css":[
+                "styles.css"
+            ],
+            "run_at":"document_idle"
+        }
+    ],
+    "web_accessible_resources":[
+        {
+            "resources":[
+                "dialog.html",
+                "styles.css",
+                "button.svg"
+            ],
+            "matchers":[
+                "https://mail.google.com/*"
+            ]
+        }
+    ],
+    "action":{
+        "default_popup":"popup.html",
+        "default_title":"Email Buttons"
+    }
+}
